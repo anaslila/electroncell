@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Electron Cell - Buy brand new, refurbished mobile phones and repair services">
+    <title>Electron Cell - Mobile Phones & Repairs</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/tC1WDFQQ/image.png">
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/tC1WDFQQ/image.png">
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/tC1WDFQQ/image.png" alt="Electron Cell Logo" class="logo-img">
+                    <span class="logo-text">ELECTRON CELL</span>
+                </div>
+                
+                <nav class="nav-desktop">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <!-- Hero Section with Carousel -->
+    <section class="hero" id="home">
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack"></div>
+            <button class="carousel-btn prev" id="carouselPrev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="carousel-btn next" id="carouselNext">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- Universal Search -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="universalSearch" 
+                    placeholder="Search for phones, brands, models..."
+                    autocomplete="off"
+                >
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Tabs (Only on Dashboard) -->
+    <section class="category-tabs">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-category="brand-new">Brand New</button>
+                <button class="tab" data-category="refurbished">Refurbished</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand New Section -->
+    <section class="products-section" id="brand-new">
+        <div class="container">
+            <h2 class="section-title">Brand New Phones</h2>
+            
+            <!-- Brand Filters -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-brand="all">All Brands</button>
+                <button class="filter-btn" data-brand="apple">Apple</button>
+                <button class="filter-btn" data-brand="samsung">Samsung</button>
+                <button class="filter-btn" data-brand="oneplus">OnePlus</button>
+                <button class="filter-btn" data-brand="xiaomi">Xiaomi</button>
+                <button class="filter-btn" data-brand="realme">Realme</button>
+                <button class="filter-btn" data-brand="vivo">Vivo</button>
+                <button class="filter-btn" data-brand="oppo">OPPO</button>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="price-filter">
+                <label class="filter-label">Price Range:</label>
+                <div class="price-inputs">
+                    <input type="number" id="minPrice" placeholder="Min" class="price-input">
+                    <span class="price-separator">—</span>
+                    <input type="number" id="maxPrice" placeholder="Max" class="price-input">
+                    <button class="apply-filter-btn" id="applyPriceFilter">Apply</button>
+                    <button class="clear-filter-btn" id="clearPriceFilter">Clear</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="brandNewGrid"></div>
+        </div>
+    </section>
+
+    <!-- Refurbished Section -->
+    <section class="products-section hidden" id="refurbished">
+        <div class="container">
+            <h2 class="section-title">Refurbished Phones</h2>
+            
+            <div class="refurbished-info">
+                <svg class="info-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <p>All refurbished phones are professionally tested, certified, and come with warranty. Save big on premium devices!</p>
+            </div>
+            
+            <!-- Condition Filter -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-condition="all">All Conditions</button>
+                <button class="filter-btn" data-condition="excellent">Excellent</button>
+                <button class="filter-btn" data-condition="good">Good</button>
+                <button class="filter-btn" data-condition="fair">Fair</button>
+            </div>
+
+            <!-- Brand Filters -->
+            <div class="filter-bar">
+                <button class="filter-btn-secondary active" data-brand-rf="all">All Brands</button>
+                <button class="filter-btn-secondary" data-brand-rf="apple">Apple</button>
+                <button class="filter-btn-secondary" data-brand-rf="samsung">Samsung</button>
+                <button class="filter-btn-secondary" data-brand-rf="oneplus">OnePlus</button>
+                <button class="filter-btn-secondary" data-brand-rf="xiaomi">Xiaomi</button>
+            </div>
+            
+            <div class="products-grid" id="refurbishedGrid"></div>
+        </div>
+    </section>
+
+    <!-- Repair Section (Separate Section - Not in Tabs) -->
+    <section class="repair-section-standalone" id="repair">
+        <div class="container">
+            <h2 class="section-title">Repair Services</h2>
+            
+            <div class="repair-intro">
+                <p class="repair-description">Expert repair services for all major smartphone brands. Fast, reliable, and affordable solutions for your mobile device needs.</p>
+            </div>
+
+            <!-- Repair Brand Selection -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-repair-brand="all">All Brands</button>
+                <button class="filter-btn" data-repair-brand="apple">Apple</button>
+                <button class="filter-btn" data-repair-brand="samsung">Samsung</button>
+                <button class="filter-btn" data-repair-brand="oneplus">OnePlus</button>
+                <button class="filter-btn" data-repair-brand="xiaomi">Xiaomi</button>
+                <button class="filter-btn" data-repair-brand="others">Others</button>
+            </div>
+            
+            <div class="repair-services-grid" id="repairServicesGrid"></div>
+
+            <div class="repair-cta">
+                <h3>Need a Custom Repair?</h3>
+                <p>Contact us for personalized repair solutions and quotes</p>
+                <a href="tel:+918879706046" class="cta-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <h3>Phone</h3>
+                    <a href="tel:+918879706046" class="contact-link">+91 8879706046</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:info.ectroncell@gmail.com" class="contact-link">info.ectroncell@gmail.com</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Working Hours</h3>
+                    <p class="contact-text">Mon - Sat: 10 AM - 8 PM<br>Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Floating Quick Contact Button -->
+    <a href="https://wa.me/918879706046" class="floating-contact-btn" id="floatingContact" target="_blank">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="https://i.postimg.cc/tC1WDFQQ/image.png" alt="Electron Cell" class="footer-logo">
+                    <p class="footer-text">Your trusted destination for mobile phones and repair services</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#brand-new">Brand New</a>
+                    <a href="#refurbished">Refurbished</a>
+                    <a href="#repair">Repair</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>+91 8879706046</p>
+                    <p>info.ectroncell@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Electron Cell. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="devices.js"></script>
+    <script src="refurbished.js"></script>
+    <script src="repair.js"></script>
+    <script src="collateral.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

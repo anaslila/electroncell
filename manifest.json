@@ -1,0 +1,47 @@
+{
+  "name": "Electron Cell",
+  "short_name": "Electron Cell",
+  "description": "Buy brand new, refurbished mobile phones and repair services",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c94c02",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/tC1WDFQQ/image.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.postimg.cc/tC1WDFQQ/image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "business"],
+  "shortcuts": [
+    {
+      "name": "Brand New Phones",
+      "url": "/#brand-new",
+      "description": "Browse brand new phones"
+    },
+    {
+      "name": "Refurbished Phones",
+      "url": "/#refurbished",
+      "description": "Browse refurbished phones"
+    },
+    {
+      "name": "Repair Services",
+      "url": "/#repair",
+      "description": "View repair services"
+    },
+    {
+      "name": "Contact Us",
+      "url": "/#contact",
+      "description": "Get in touch with us"
+    }
+  ]
+}
